@@ -85,12 +85,6 @@ ChatTransmitter.IgnoreBots = 1
 #                     2 - Every boss kill (realm first kills are marked)
 #                     0 - Off
 #
-#    ChatTransmitter.Events.Expeditions
-#        Description: Expedition completions from mod-temucraft-expeditions. Does nothing when that module
-#                     is not installed.
-#        Default:     1 - On
-#                     0 - Off
-#
 #    ChatTransmitter.Events.Queue
 #        Description: Send the rows of the chat_transmitter_event_queue table (characters database) to Discord.
 #                     Any module or tool can add a row there to post a message.
@@ -98,7 +92,7 @@ ChatTransmitter.IgnoreBots = 1
 #                     0 - Off
 #
 #    ChatTransmitter.Events.PollInterval
-#        Description: Seconds between two reads of the expedition and event queue tables (at least 5).
+#        Description: Seconds between two reads of the chat_transmitter_event_queue table (at least 5).
 #        Default:     30
 #
 
@@ -107,7 +101,6 @@ ChatTransmitter.Events.Deaths = 1
 ChatTransmitter.Events.Deaths.MinLevel = 10
 ChatTransmitter.Events.LevelUp.Milestones = "10,20,30,40,50,60,70,80"
 ChatTransmitter.Events.BossKills = 1
-ChatTransmitter.Events.Expeditions = 1
 ChatTransmitter.Events.Queue = 1
 ChatTransmitter.Events.PollInterval = 30
 

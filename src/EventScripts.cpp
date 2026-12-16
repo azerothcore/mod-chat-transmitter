@@ -146,7 +146,6 @@ namespace ModChatTransmitter
             PLAYERHOOK_ON_PLAYER_JUST_DIED,
             PLAYERHOOK_ON_PLAYER_KILLED_BY_CREATURE,
             PLAYERHOOK_ON_LEVEL_CHANGED,
-            PLAYERHOOK_ON_LOGIN,
             PLAYERHOOK_ON_LOGOUT
         })
         { }
@@ -192,16 +191,9 @@ namespace ModChatTransmitter
             });
         }
 
-        void OnPlayerLogin(Player* player) override
-        {
-            std::lock_guard<std::recursive_mutex> eventsGuard(EventsLock());
-            EventPollerLogin(player);
-        }
-
         void OnPlayerLogout(Player* player) override
         {
             std::lock_guard<std::recursive_mutex> eventsGuard(EventsLock());
-            EventPollerLogout(player);
             pendingDeaths.erase(player->GetGUID().GetCounter());
         }
     };

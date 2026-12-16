@@ -67,7 +67,7 @@ namespace ModChatTransmitter
         // Generic entry point for other modules to push a Discord notification.
         void QueueNotification(std::string const& source, std::string const& message);
 
-        // Sends a game event (server status, death, level up, boss kill, expedition...) to the bot.
+        // Sends a game event (server status, death, level up, boss kill...) to the bot.
         // "type" names the event, "payload" holds its fields. See README.md for the list.
         void QueueEvent(std::string const& type, nlohmann::json payload);
 
@@ -87,7 +87,6 @@ namespace ModChatTransmitter
             uint32 deathMinLevel = 1;
             std::set<uint32> levelMilestones;
             uint32 bossKills = 1;       // 0 off, 1 realm first kills only, 2 every boss kill
-            bool expeditions = true;
             uint32 pollInterval = 30;   // seconds
             bool eventQueue = true;
             std::set<uint32> relayGuilds;

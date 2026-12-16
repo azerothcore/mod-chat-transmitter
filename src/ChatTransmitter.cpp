@@ -203,7 +203,6 @@ namespace ModChatTransmitter
         settings.deathMinLevel = sConfigMgr->GetOption<uint32>("ChatTransmitter.Events.Deaths.MinLevel", 10, false);
         settings.levelMilestones = ParseNumberList(sConfigMgr->GetOption<std::string>("ChatTransmitter.Events.LevelUp.Milestones", "10,20,30,40,50,60,70,80", false));
         settings.bossKills = sConfigMgr->GetOption<uint32>("ChatTransmitter.Events.BossKills", 1, false);
-        settings.expeditions = sConfigMgr->GetOption<bool>("ChatTransmitter.Events.Expeditions", true, false);
         settings.pollInterval = std::max<uint32>(5, sConfigMgr->GetOption<uint32>("ChatTransmitter.Events.PollInterval", 30, false));
         settings.eventQueue = sConfigMgr->GetOption<bool>("ChatTransmitter.Events.Queue", true, false);
         settings.relayGuilds = ParseNumberList(sConfigMgr->GetOption<std::string>("ChatTransmitter.Relay.Guilds", "", false));
@@ -361,7 +360,7 @@ namespace ModChatTransmitter
             {
                 HandleCommand(data.at("id").get<std::string>(), data.at("command").get<std::string>());
             }
-            // raw SQL "query" messages are not accepted (Temucraft): the bot reads the database with its own read-only user
+            // raw SQL "query" messages are not accepted: the bot reads the database with its own read-only user
             else if (message == "relayChat")
             {
                 HandleRelay(data);

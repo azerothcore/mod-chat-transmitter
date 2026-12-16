@@ -1,11 +1,11 @@
 ## Introduction
 
-mod-chat-transmitter links your AzerothCore worldserver to a Discord bot: [chat-transmitter-bot](https://github.com/Temucraft/chat-transmitter-bot).
+mod-chat-transmitter links your AzerothCore worldserver to a Discord bot: [chat-transmitter-bot](https://github.com/azerothcore/chat-transmitter-bot).
 
-This is the Temucraft fork of [azerothcore/mod-chat-transmitter](https://github.com/azerothcore/mod-chat-transmitter). It adds:
+It adds:
 
 - **No Eluna needed.** The module builds and works without Eluna. When an Eluna module (mod-ale or mod-eluna) is in the build, the Eluna parts turn on by themselves.
-- **Game events on Discord:** server online and shutting down (and "connection lost" when it crashes), player deaths (with the boss that killed them), level milestones, boss kills with realm first kills, and expedition completions from mod-temucraft-expeditions.
+- **Game events on Discord:** server online and shutting down (and "connection lost" when it crashes), player deaths (with the boss that killed them), level milestones, and boss kills with realm first kills.
 - **Chat relay both ways:** custom channels (like World) and the guild chat of guilds that want it, from the game to Discord and from Discord into the game.
 - **Account linking:** `.discord link` in game shows a code; `/link code` on Discord confirms it.
 - **Privacy:** account names, account ids and IP addresses are no longer sent to the bot (unless you turn `ChatTransmitter.SendAccountInfo` on), and playerbots are left out.
@@ -15,12 +15,12 @@ The worldserver connects to the bot over a WebSocket, like upstream. The bot rea
 ## Requirements
 
 - AzerothCore 3.3.5a (wotlk) with this module in `modules/`.
-- The bot: [chat-transmitter-bot](https://github.com/Temucraft/chat-transmitter-bot) (Node.js 22).
+- The bot: [chat-transmitter-bot](https://github.com/azerothcore/chat-transmitter-bot) (Node.js 22).
 - Eluna is **optional**.
 
 ## Setup
 
-1. Put the module in `modules/mod-chat-transmitter` (Temucraft: it is in `modulesList.txt`) and run CMake again, then build.
+1. Put the module in `modules/mod-chat-transmitter` and run CMake again, then build.
    The CMake output says `mod-chat-transmitter: no Eluna, building without the Eluna features` (or that Eluna was found).
 2. Start the worldserver once. The database updater makes the module's tables:
    - auth: `chat_transmitter_discord_link` (account links)
@@ -47,13 +47,8 @@ The worldserver connects to the bot over a WebSocket, like upstream. The bot rea
 | `death` | `Events.Deaths`, `Events.Deaths.MinLevel` | A player dies. `1` (default): only deaths to a boss. `2`: every death. Battlegrounds and arenas are left out. |
 | `levelUp` | `Events.LevelUp.Milestones` | A player reaches one of the listed levels. |
 | `bossKill` | `Events.BossKills` | A dungeon boss or world boss dies. `1`: only the first kill on the realm (per difficulty). `2`: every kill. |
-| `expedition` | `Events.Expeditions` | A character's completion count in mod-temucraft-expeditions goes up. |
 
-### Expeditions and other modules (extension point)
-
-mod-temucraft-expeditions has no hook other modules can use, and modules do not include each other's code. So this
-module reads `mod_temucraft_expedition_progress` every `Events.PollInterval` seconds, only for the players online on
-this server, and sends an event when a completion count goes up. Without that module nothing happens.
+### Other modules (extension point)
 
 Any module, script or tool can post on Discord without linking to this module:
 
@@ -91,4 +86,4 @@ With mod-ale or mod-eluna in the build, set `ChatTransmitter.ElunaDatabaseInfo` 
 
 ## Credits
 
-Made by [Roboto](https://ko-fi.com/roboto) and the AzerothCore community. Temucraft changes by FlyingArowana.
+Made by [Roboto](https://ko-fi.com/roboto) and the AzerothCore community.
