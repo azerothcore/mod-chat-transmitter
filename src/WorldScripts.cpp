@@ -21,12 +21,12 @@ namespace ModChatTransmitter
 
         void OnShutdown() override
         {
-            ChatTransmitter::Instance().Stop(true);
+            ChatTransmitter::Instance().Stop();
         }
 
-        void OnUpdate(uint32 diff) override
+        void OnUpdate(uint32) override
         {
-            ChatTransmitter::Instance().Update(diff);
+            ChatTransmitter::Instance().Update();
         }
 
         void OnAfterConfigLoad(bool reload) override
@@ -36,9 +36,8 @@ namespace ModChatTransmitter
                 return;
             }
 
-            // A config reload reconnects without telling Discord that the server went off and on
-            ChatTransmitter::Instance().Stop(false);
-            ChatTransmitter::Instance().Start(false);
+            ChatTransmitter::Instance().Stop();
+            ChatTransmitter::Instance().Start();
         }
     };
 
