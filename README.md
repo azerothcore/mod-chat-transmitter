@@ -59,14 +59,14 @@ Any module, script or tool can post on Discord without linking to this module:
 
 ## Chat relay
 
-- **Game to Discord:** chat in custom channels always goes to the bot (like upstream); the bot only posts the channels you map in `RELAY_CHANNELS`. Guild chat is only sent for the guild ids in `ChatTransmitter.Relay.Guilds`. Officer chat is never sent. Say, yell and emote go to zone channels as before.
+- **Game to Discord:** chat in custom channels always goes to the bot (like upstream); the bot only posts the channels you map in its `relay` setting (`config.json`). Guild chat is only sent for the guild ids in `ChatTransmitter.Relay.Guilds`. Officer chat is never sent. Say, yell and emote go to zone channels as before.
 - **Discord to game:** a message in a mapped Discord channel is shown in game as `[Discord] [World] Name: text` to everyone in that channel, or as a system line in the guild. The channel must be listed in `ChatTransmitter.Relay.Channels` and the guild in `ChatTransmitter.Relay.Guilds`. WoW codes (`|c`, `|H`) and line breaks are removed and the text is cut at 255 characters.
 
 ## Account linking
 
 1. In game: `.discord link`. You get an 8 letter code (it works for `ChatTransmitter.Link.CodeMinutes` minutes, one new code every 30 seconds).
 2. On Discord: `/link code CODE`. The bot sends the code to the worldserver, which writes the link in `chat_transmitter_discord_link` (auth database) and tells you in game.
-3. `.discord status` shows whether your account is linked, `.discord unlink` (or `/link remove` on Discord) removes it. `/link status` on Discord shows only you which characters are linked.
+3. `.discord status` shows whether your account is linked, `.discord unlink` (or `/link remove` on Discord) removes it.
 
 The bot never writes to the game databases: linking goes through the worldserver.
 
@@ -76,7 +76,7 @@ All messages are JSON `{ "message": name, "data": {...} }` over the WebSocket.
 
 - To the bot (upstream): `localChat`, `channelChat`, `commandResult`, `queryResult`, `anticheatReport`, `elunaError` (only with Eluna), `notification`.
 - To the bot (new): `gameEvent` (`type` is one of the events above), `guildChat`, `linkResult`.
-- To the worldserver (upstream): `command`, `query`. New: `relayChat`, `linkAccount`, `unlinkAccount`.
+- To the worldserver (upstream): `command`, and `query`, which is now answered with an error (raw SQL is turned off). New: `relayChat`, `linkAccount`, `unlinkAccount`.
 
 ## Eluna
 
