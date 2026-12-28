@@ -3,7 +3,9 @@
 
 #include <string>
 
+#include <AccountMgr.h>
 #include <Player.h>
+#include <WorldSession.h>
 
 namespace ModChatTransmitter
 {
