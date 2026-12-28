@@ -1,5 +1,6 @@
 #include "RequestChat.h"
 #include "../ChatTransmitter.h"
+#include "DBCStores.h"
 
 namespace ModChatTransmitter::Requests
 {
