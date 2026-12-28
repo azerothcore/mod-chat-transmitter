@@ -1,6 +1,7 @@
 #include "Config.h"
 #include "Common.h"
 #include "DatabaseEnv.h"
+#include "Log.h"
 #include "Time/GameTime.h"
 #include "DatabaseManager.h"
 #include "ChatTransmitter.h"
