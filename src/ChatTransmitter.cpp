@@ -1,4 +1,5 @@
 #include "Config.h"
+#include "World.h"
 
 #include "ChatTransmitter.h"
 #include "ChatTransmitterScripts.h"
